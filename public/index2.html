@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARA - Smart Road Assistance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Splash/Login Screen -->
+        <div class="splash-screen" id="splashScreen">
+            <div class="splash-header">
+                <img src="images/logo.jpeg" alt="SARA Logo" class="logo-img" onerror="this.style.display='none'">
+                
+                <h1 class="app-title">SARA</h1>
+                <p class="app-tagline">Smart Road Assistance</p>
+                
+                <!-- Real-time stats from database -->
+                <div class="stats-display">
+                    <div class="stat-item-small">
+                        <span class="stat-number-small" id="users-count">0</span>
+                        <span class="stat-label-small">Users</span>
+                    </div>
+                    <div class="stat-item-small">
+                        <span class="stat-number-small" id="mechanics-count">0</span>
+                        <span class="stat-label-small">Mechanics</span>
+                    </div>
+                    <div class="stat-item-small">
+                        <span class="stat-number-small" id="available-mechanics">0</span>
+                        <span class="stat-label-small">Available</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="splash-content">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🔧</div>
+                        <div class="feature-text">Find Mechanics</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🚨</div>
+                        <div class="feature-text">Emergency Help</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-text">Easy to Use</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-text">Secure Login</div>
+                    </div>
+                </div>
+                
+                <div class="auth-section">
+                    <button class="btn btn-primary" onclick="showLoginForm()">
+                        <i class="fas fa-user"></i>
+                        Sign In with Email
+                    </button>
+                    
+                    
+                    
+                    <button class="btn btn-outline" onclick="continueAsGuest()">
+                        <i class="fas fa-eye"></i>
+                        Continue as Guest
+                    </button>
+
+                    <button class="btn btn-secondary" onclick="showMechanicRegistration()">
+                        <i class="fas fa-tools"></i>
+                        Register as Mechanic
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="login-container" id="loginContainer">
+            <div class="login-header">
+                <button class="back-btn" onclick="showSplashScreen()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-subtitle">Sign in to your SARA account</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+            </form>
+
+            <div class="divider">
+                <span class="divider-text">or continue with</span>
+            </div>
+
+        
+
+            <div class="auth-links">
+                <p>Don't have an account? <a href="#" class="auth-link" onclick="showUserRegistration()">Sign up</a></p>
+                <p><a href="#" class="auth-link" onclick="showForgotPassword()">Forgot your password?</a></p>
+            </div>
+        </div>
+
+        <!-- User Registration Form -->
+        <div class="registration-container" id="userRegistrationContainer">
+            <div class="registration-header">
+                <button class="back-btn" onclick="showLoginForm()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="registration-title">Create Account</h1>
+                <p class="registration-subtitle">Join SARA as a user</p>
+            </div>
+
+            <form id="userRegistrationForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="userName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="userEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="userPhone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-input" id="userPassword" placeholder="Create a password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('userPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-input" id="userConfirmPassword" placeholder="Confirm your password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('userConfirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+            </form>
+
+            <div class="auth-links">
+                <p>Already have an account? <a href="#" class="auth-link" onclick="showLoginForm()">Sign in</a></p>
+            </div>
+        </div>
+
+        <!-- Mechanic Registration Form -->
+        <div class="registration-container" id="mechanicRegistrationContainer">
+            <div class="registration-header">
+                <button class="back-btn" onclick="showSplashScreen()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="registration-title">Become a Mechanic</h1>
+                <p class="registration-subtitle">Join our network of trusted mechanics</p>
+            </div>
+
+            <form id="mechanicRegistrationForm">
+                <div class="form-section">
+                    <h3 class="section-title">Personal Information</h3>
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="mechanicName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="mechanicEmail" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" id="mechanicPhone" placeholder="Enter your phone number" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">Business Information</h3>
+                    <div class="form-group">
+                        <label class="form-label">Business Name</label>
+                        <input type="text" class="form-input" id="businessName" placeholder="Enter your business name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-input" id="mechanicCity" placeholder="Enter your city" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-input" id="mechanicAddress" placeholder="Enter your business address" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">Services Offered</h3>
+                    <div class="services-grid">
+                        <label class="service-checkbox">
+                            <input type="checkbox" name="services" value="flat_tire">
+                            <span class="checkmark"></span>
+                            🚗 Flat Tire Repair
+                        </label>
+                        <label class="service-checkbox">
+                            <input type="checkbox" name="services" value="battery">
+                            <span class="checkmark"></span>
+                            🔋 Battery Jumpstart
+                        </label>
+                        <label class="service-checkbox">
+                            <input type="checkbox" name="services" value="fuel">
+                            <span class="checkmark"></span>
+                            ⛽ Fuel Delivery
+                        </label>
+                        <label class="service-checkbox">
+                            <input type="checkbox" name="services" value="towing">
+                            <span class="checkmark"></span>
+                            🚛 Towing Service
+                        </label>
+                        <label class="service-checkbox">
+                            <input type="checkbox" name="services" value="lockout">
+                            <span class="checkmark"></span>
+                            🔒 Lockout Service
+                        </label>
+                        <label class="service-checkbox">
+                            <input type="checkbox" name="services" value="engine">
+                            <span class="checkmark"></span>
+                            ⚙️ Engine Repair
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">Account Security</h3>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-input" id="mechanicPassword" placeholder="Create a password" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword('mechanicPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-input" id="mechanicConfirmPassword" placeholder="Confirm your password" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword('mechanicConfirmPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-tools"></i>
+                    Register as Mechanic
+                </button>
+            </form>
+
+            <div class="auth-links">
+                <p>Already have an account? <a href="#" class="auth-link" onclick="showLoginForm()">Sign in</a></p>
+            </div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div class="registration-container" id="forgotPasswordContainer">
+            <div class="registration-header">
+                <button class="back-btn" onclick="showLoginForm()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="registration-title">Reset Password</h1>
+                <p class="registration-subtitle">Enter your email to reset your password</p>
+            </div>
+
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="resetEmail" placeholder="Enter your email" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-key"></i>
+                    Send Reset Link
+                </button>
+            </form>
+
+            <div class="auth-links">
+                <p>Remember your password? <a href="#" class="auth-link" onclick="showLoginForm()">Sign in</a></p>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div class="main-app" id="mainApp">
+            <header class="app-header">
+                <div class="header-content">
+                    <button class="back-btn" onclick="showSplashScreen()" id="mainBackBtn" style="display: none;">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="app-brand">
+                        <img src="assets/logo.png" alt="SARA" class="logo-img" onerror="this.style.display='none'">
+                        <div class="brand-logo" id="headerFallbackLogo" style="display: none;">🚗</div>
+                        <div class="brand-text">SARA</div>
+                    </div>
+                    <div class="user-menu">
+                        <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu()">U</div>
+                    </div>
+                </div>
+            </header>
+
+            <nav class="app-nav">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="showTab('mechanics')">
+                        <i class="fas fa-tools"></i>
+                        Mechanics
+                    </button>
+                    <button class="nav-tab" onclick="showTab('emergency')">
+                        <i class="fas fa-ambulance"></i>
+                        Emergency
+                    </button>
+                    <button class="nav-tab" onclick="showTab('profile')">
+                        <i class="fas fa-user"></i>
+                        Profile
+                    </button>
+                </div>
+            </nav>
+
+            <main class="app-content">
+                <!-- Mechanics Tab -->
+                <div class="app-tab" id="mechanicsTab">
+                    <div class="search-section">
+                        <div class="search-box">
+                            <input type="text" class="search-input" id="searchInput" placeholder="Search mechanics by name, city, or service...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="filters-row">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="nearby">Nearby</button>
+                            <button class="filter-btn" data-filter="available">Available</button>
+                            <button class="filter-btn" data-filter="emergency">24/7</button>
+                        </div>
+                    </div>
+
+                    <div class="results-header">
+                        <h2 class="section-title">Available Mechanics</h2>
+                        <div class="results-count" id="resultsCount"></div>
+                    </div>
+                    
+                    <div class="mechanics-grid" id="mechanicsList">
+                        <!-- Mechanics will be loaded from database -->
+                    </div>
+                </div>
+
+                <!-- Emergency Tab -->
+                <div class="app-tab" id="emergencyTab" style="display: none;">
+                    <div class="emergency-section">
+                        <div class="emergency-icon">🚨</div>
+                        <h2 class="emergency-title">Emergency Assistance</h2>
+                        <p class="emergency-description">If you're stuck on the road, get immediate help from our emergency services</p>
+                        
+                        <div class="emergency-actions">
+                            <button class="emergency-btn" onclick="callEmergency()">
+                                <i class="fas fa-phone"></i>
+                                Call Emergency
+                            </button>
+                            <button class="emergency-btn" onclick="findNearestMechanic()">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Find Nearest Mechanic
+                            </button>
+                            <button class="emergency-btn" onclick="shareLocation()">
+                                <i class="fas fa-share-alt"></i>
+                                Share Location
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="emergency-contacts">
+                        <h3>Emergency Contacts</h3>
+                        <div class="contact-list">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div class="contact-info">
+                                    <strong>Roadside Assistance</strong>
+                                    <span>1800-HELP-NOW</span>
+                                </div>
+                                <button class="contact-btn" onclick="callNumber('1800-HELP-NOW')">Call</button>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div class="contact-info">
+                                    <strong>Police</strong>
+                                    <span>911</span>
+                                </div>
+                                <button class="contact-btn" onclick="callNumber('911')">Call</button>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <div class="contact-info">
+                                    <strong>Ambulance</strong>
+                                    <span>911</span>
+                                </div>
+                                <button class="contact-btn" onclick="callNumber('911')">Call</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div class="app-tab" id="profileTab" style="display: none;">
+                    <div class="profile-header">
+                        <div class="user-avatar large" id="profileAvatar">U</div>
+                        <h2 id="profileName">User Name</h2>
+                        <p id="profileEmail">user@example.com</p>
+                        <p id="profilePhone" class="profile-phone">+1234567890</p>
+                        <p id="profileRole" class="role-badge">User</p>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="profile-btn" onclick="editProfile()">
+                            <i class="fas fa-edit"></i>
+                            Edit Profile
+                        </button>
+                        <button class="profile-btn" onclick="showEmergencyContacts()">
+                            <i class="fas fa-users"></i>
+                            Emergency Contacts
+                        </button>
+                        <button class="profile-btn" onclick="showSettings()">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </button>
+                        <button class="profile-btn" onclick="showHelp()">
+                            <i class="fas fa-question-circle"></i>
+                            Help & Support
+                        </button>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <h3>Your Activity</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number" id="mechanicsCalled">0</div>
+                                <div class="stat-label">Mechanics Called</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="emergencies">0</div>
+                                <div class="stat-label">Emergencies</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="memberSince">0</div>
+                                <div class="stat-label">Days Member</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-message">Loading...</p>
+    </div>
+
+    <!-- User Menu Dropdown -->
+    <div class="user-menu-dropdown" id="userMenuDropdown">
+        <div class="menu-item" onclick="showTab('profile')">
+            <i class="fas fa-user"></i>
+            Profile
+        </div>
+        <div class="menu-item" onclick="showSettings()">
+            <i class="fas fa-cog"></i>
+            Settings
+        </div>
+        <div class="menu-item" onclick="showHelp()">
+            <i class="fas fa-question-circle"></i>
+            Help
+        </div>
+        <div class="menu-divider"></div>
+        <div class="menu-item logout" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
